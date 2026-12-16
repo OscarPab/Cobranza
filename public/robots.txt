@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /panel/
+Disallow: /p.php
+Disallow: /recibo.php
+Disallow: /api/

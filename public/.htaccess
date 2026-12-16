@@ -1,0 +1,10 @@
+Options -Indexes
+# La lógica interna no se sirve por web (solo se incluye desde PHP)
+RewriteEngine On
+RewriteRule ^app/ - [F,L]
+<FilesMatch "\.(sql|md|bak|log)$">
+  Require all denied
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "same-origin"
+Header always set X-Frame-Options "SAMEORIGIN"

@@ -41,6 +41,31 @@ page_head('Cobra la renta, la colegiatura y las mensualidades con CoDi', '', nul
     <tr><td>Quién paga</td><td>Captura CLABE y monto (se equivoca)</td><td>Escanea un QR con el monto exacto</td></tr>
   </table>
 </div>
+<h2 style="margin-top:30px">Cómo usarla</h2>
+<section class="grid cases">
+  <div class="card"><h3>💼 Si cobras</h3>
+    <ol class="muted" style="padding-left:18px;margin:0">
+      <li><a href="<?= e(base_url('registro.php')) ?>">Crea tu cuenta</a> (gratis).</li>
+      <li>En <b>Mi cuenta</b> registra tu CLABE: el dinero llega directo a ti.</li>
+      <li>Agrega a tus personas con monto, frecuencia y día.</li>
+      <li>Desde <b>Recordatorios</b> mándales el cobro por WhatsApp con un toque.</li>
+      <li>Mira en el panel quién pagó; el recibo se genera solo.</li>
+    </ol></div>
+  <div class="card"><h3>📱 Si te cobran</h3>
+    <ol class="muted" style="padding-left:18px;margin:0">
+      <li>Abre el enlace que te llegó por WhatsApp.</li>
+      <li>Escanea el QR con la app de tu banco (opción <b>CoDi</b>) o con otro teléfono.</li>
+      <li>Confirma el pago: el monto ya viene exacto.</li>
+      <li>La pantalla se actualiza sola y puedes descargar tu recibo.</li>
+    </ol>
+    <p class="tiny muted">No necesitas cuenta ni instalar nada.</p></div>
+</section>
+
+<h2 style="margin-top:30px">Hecho en el Hackatón México 2026</h2>
+<div class="card">
+  <p>Cobranza se construyó durante el <b>Hackatón México 2026</b> usando la API de <a href="https://pey.mx" target="_blank" rel="noopener"><b>pey</b></a> para generar y confirmar pagos <b>CoDi</b>, la plataforma de cobro digital que opera sobre la infraestructura de pagos de <b>Banco de México</b>. Las pruebas usan las llaves de prueba que entrega el hackatón, por eso cada cobro CoDi se hace por <b>$0.01</b> mientras el importe real queda registrado en el cobro.</p>
+  <p class="muted tiny">Equipo «5 chiles» · Con apoyo técnico de <a href="https://liminalcoded.com" target="_blank" rel="noopener">liminalcoded.com</a> · Código abierto en <a href="https://github.com/OscarPab/Cobranza" target="_blank" rel="noopener">GitHub</a>.</p>
+</div>
 <?php if (cfg('codi_test_amount')): ?>
 <p class="notice center">🧪 Demo del hackatón: cada pago CoDi se cobra por <?= e(money(cfg('codi_test_amount'))) ?> para pruebas.</p>
 <?php endif; ?>

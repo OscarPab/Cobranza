@@ -19,6 +19,20 @@ Millones de personas cobran **lo mismo cada mes**: la renta, la colegiatura, la 
 
 Sin terminal, sin comisión por CoDi y **sin que el dinero pase por nosotros**: cada QR se crea con el `bankAccountId` de quien cobra y cae directo en su cuenta.
 
+## Contexto del hackatón
+
+Proyecto del **Hackatón México 2026** (equipo «5 chiles»). Usa la **API de pey** para generar y confirmar pagos **CoDi**, que opera sobre la infraestructura de pagos de **Banco de México**. Se desarrolló con las llaves de prueba que entrega el hackatón; por eso los pagos CoDi son de **$0.01** (`codi_test_amount`) y la misma llave de prueba se comparte con otros proyectos del equipo, cada uno con su propio webhook cuando pey lo permita.
+
+## Cómo la usa la gente
+
+**Quien cobra** (arrendador, escuela, gimnasio, maestro):
+1. Crea su cuenta y registra su CLABE en **Mi cuenta**.
+2. Agrega a cada persona con concepto, monto, frecuencia y día.
+3. Cada periodo aparece el cobro; con **Mandar cobro** abre WhatsApp con el mensaje y el enlace al QR.
+4. Ve en el panel quién pagó y descarga o exporta (CSV) los recibos.
+
+**Quien paga:** abre el enlace, escanea el QR con la app de su banco (CoDi) y confirma. No necesita cuenta ni instalar nada; la página se actualiza sola y muestra el recibo.
+
 ## Cómo usa pey y CoDi
 
 | Pieza de pey | Para qué se usa | Dónde |

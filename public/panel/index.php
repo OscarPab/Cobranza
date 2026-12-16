@@ -26,10 +26,10 @@ page_head('Resumen', 'panel', $u);
 <?php if (!$hasContacts): ?>
   <div class="card center"><h2>Empieza agregando a quien le cobras</h2><p class="muted">Pon su nombre, WhatsApp, lo que paga y el día. El cobro de cada mes se crea solo.</p><a class="btn" href="personas.php?nuevo=1">Agregar mi primera persona</a></div>
 <?php else: ?>
-<?php if (($u['pey_bank_status'] ?? '') !== 'ACTIVE'): ?>
-  <p class="notice">Aún no registras tu CLABE: los cobros CoDi caen en la cuenta de demostración. <a href="cuenta.php">Registrar mi CLABE</a></p>
+<?php if (($u['pey_bank_status'] ?? '') !== 'ACTIVE' && !cfg('codi_test_amount')): ?>
+  <p class="notice">Aún no registras tu CLABE. <a href="cuenta.php">Registrar mi CLABE</a></p>
 <?php endif; ?>
-<?php if (cfg('codi_test_amount')): ?><p class="notice">🧪 Modo de pruebas del hackatón: cada pago CoDi se cobra por <?= e(money(cfg('codi_test_amount'))) ?>; el importe real de cada cobro se conserva.</p><?php endif; ?>
+<?php if (cfg('codi_test_amount')): ?><p class="notice">🧪 Modo de pruebas del hackatón: no necesitas registrar tu CLABE; los pagos CoDi llegan a la cuenta de pruebas y cada uno se cobra por <?= e(money(cfg('codi_test_amount'))) ?>; el importe real de cada cobro se conserva.</p><?php endif; ?>
 
 <div class="toolbar">
   <div class="tabs"><a class="tab" href="?m=<?= e($prev) ?>">‹</a><span class="tab on"><?= e(mes_nombre($ym)) ?></span><?php if ($next <= date('Y-m', strtotime('+1 month'))): ?><a class="tab" href="?m=<?= e($next) ?>">›</a><?php endif; ?></div>

@@ -2,7 +2,7 @@
 
 > Rentas, colegiaturas, gimnasios, clases y cuotas de condominio. Cada cobro se genera solo, le llega a quien debe con un **QR CoDi** y tú ves en vivo quién ya pagó. Construido con la API de **[pey](https://pey.mx)** para el Hackatón México 2026.
 
-**Demo:** <https://cobranza.liminalcoded.com> · cuenta de prueba: `demo@cobranza.test` / `Demo2026!` (datos ficticios)
+**Demo:** <https://cobranza.liminalcoded.com> · usuarios de prueba abajo (contraseña `Demo2026!`)
 
 ---
 
@@ -69,6 +69,18 @@ Detalles que cuidamos:
 4. Prueba **Mandar cobro** (abre WhatsApp con el mensaje) y **Pagó en efectivo**.
 
 > Es un entorno de pruebas: los pagos CoDi son de $0.01 y se acreditan en la cuenta de demostración.
+
+## Usuarios de prueba
+
+Todos con la contraseña **`Demo2026!`** (datos ficticios; se crean con `php app/migrate.php` si `demo_accounts` es `true`).
+
+| Correo | Qué trae |
+|---|---|
+| `demo@cobranza.test` | 8 personas con cobros pagados, pendientes y vencidos |
+| `arrendador@cobranza.test` | Cuenta vacía: agrega tu persona y graba el pago en vivo |
+| `prueba2@cobranza.test`, `prueba3@cobranza.test` | Cuentas vacías extra (para probar que cada cuenta ve solo lo suyo) |
+
+**No hace falta registrar CLABE en el hackatón.** El alta de una CLABE en pey tarda en activarse, así que con `codi_test_amount` activo los pagos llegan a la cuenta de pruebas de la llave y cada uno se cobra por $0.01. En producción, cada quien registra su CLABE en *Mi cuenta* y el dinero le llega directo.
 
 ## Instalación local (Docker)
 

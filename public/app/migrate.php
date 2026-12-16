@@ -16,10 +16,18 @@ if (!(int)q("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA 
 echo "Tablas listas.\n";
 
 if (cfg('demo_accounts')) {
-    $u = q('SELECT id FROM users WHERE email = ?', ['demo@cobranza.test'])->fetch();
-    $id = $u ? (int)$u['id'] : create_user('Demo Cobranza', 'demo@cobranza.test', 'Demo2026!', 'Casa Demo · Rentas y Cuotas', '5500000000', true);
-    echo ($u ? 'Cuenta de prueba ya existía' : 'Cuenta de prueba creada') . ": demo@cobranza.test\n";
-    seed_demo($id);
+    $test = [
+        ['demo@cobranza.test', 'Demo Cobranza', 'Casa Demo · Rentas y Cuotas', true],
+        ['arrendador@cobranza.test', 'Arrendador de Prueba', 'Arrendador de Prueba (vacío)', false],
+        ['prueba2@cobranza.test', 'Usuario de Prueba 2', 'Negocio de Prueba 2', false],
+        ['prueba3@cobranza.test', 'Usuario de Prueba 3', 'Negocio de Prueba 3', false],
+    ];
+    foreach ($test as [$mail, $nm, $biz, $seed]) {
+        $u = q('SELECT id FROM users WHERE email = ?', [$mail])->fetch();
+        $id = $u ? (int)$u['id'] : create_user($nm, $mail, 'Demo2026!', $biz, '5500000000', true);
+        echo ($u ? 'Ya existía' : 'Creado') . ": $mail\n";
+        if ($seed) { seed_demo($id); }
+    }
 }
 $n = generate_charges();
 echo "Cobros generados: $n\nMigración terminada.\n";

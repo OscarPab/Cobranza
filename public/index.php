@@ -56,7 +56,7 @@ page_head('Cobra la renta, la colegiatura y las mensualidades con CoDi', '', nul
   <div class="card tilt reveal"><h3>💼 Si cobras</h3>
     <ol class="muted" style="padding-left:18px;margin:0">
       <li><a href="<?= e(base_url('registro.php')) ?>">Crea tu cuenta</a> (gratis).</li>
-      <li>En <b>Mi cuenta</b> registra tu CLABE: el dinero llega directo a ti.</li>
+      <li>En producción, registra tu CLABE en <b>Mi cuenta</b>: el dinero llega directo a ti (en el hackatón no hace falta).</li>
       <li>Agrega a tus personas con monto, frecuencia y día.</li>
       <li>Desde <b>Recordatorios</b> mándales el cobro por WhatsApp con un toque.</li>
       <li>Mira en el panel quién pagó; el recibo se genera solo.</li>

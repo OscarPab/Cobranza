@@ -45,6 +45,7 @@ $stTxt = ['ACTIVE' => ['ok', 'Activa: tus cobros CoDi caen directo en tu cuenta'
 page_head('Mi cuenta', 'cuenta', $u);
 ?>
 <h1>Mi cuenta</h1>
+<?php if (cfg('codi_test_amount')): ?><p class="notice">🧪 <b>Modo de pruebas del hackatón:</b> no necesitas registrar tu CLABE. Los pagos CoDi llegan a la cuenta de pruebas de pey. El registro de CLABE (que pey tarda en activar) queda listo para producción.</p><?php endif; ?>
 <?php if ($msg): ?><p class="notice ok"><?= e($msg) ?></p><?php endif; ?>
 <?php if ($err): ?><p class="notice err"><?= e($err) ?></p><?php endif; ?>
 

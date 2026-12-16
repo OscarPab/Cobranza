@@ -37,8 +37,9 @@ page_head('Entrar');
   <?php if (cfg('demo_accounts')): ?>
   <div class="demo-box">
     <b>🧪 Cuenta de prueba (datos ficticios)</b><br>
-    Correo: <code class="k">demo@cobranza.test</code><br>
-    Contraseña: <code class="k">Demo2026!</code>
+    Con datos de ejemplo: <code class="k">demo@cobranza.test</code><br>
+    Vacía (para registrar tú): <code class="k">arrendador@cobranza.test</code><br>
+    Contraseña de todas: <code class="k">Demo2026!</code>
   </div>
   <?php endif; ?>
 </div>

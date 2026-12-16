@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
   pey_bank_status VARCHAR(20) NULL,
   clabe_last4 CHAR(4) NULL,
   bank_holder VARCHAR(120) NULL,
+  google_sub VARCHAR(40) NULL UNIQUE,
   is_demo TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

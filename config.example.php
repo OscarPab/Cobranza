@@ -35,6 +35,7 @@ return [
     'codi_qr_ttl' => 3600,
 
     // true crea la cuenta de demostración (demo@cobranza.test) con datos de ejemplo. Falso en producción.
+    'google_client_id' => '',   // opcional: ID de cliente OAuth de Google (tipo «Aplicación web») para «Continuar con Google»
     'demo_accounts' => true,
 
     // Clave para ejecutar tools/cron.php desde la web (opcional). Genera una cadena aleatoria larga.

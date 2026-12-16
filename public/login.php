@@ -32,6 +32,7 @@ page_head('Entrar');
     <label class="f"><span>Contraseña</span><input class="in" type="password" name="password" required autocomplete="current-password"></label>
     <button class="btn" style="width:100%">Entrar</button>
   </form>
+  <?php google_button('signin_with'); ?>
   <p class="center muted">¿No tienes cuenta? <a href="<?= e(base_url('registro.php')) ?>">Créala gratis</a></p>
   <?php if (cfg('demo_accounts')): ?>
   <div class="demo-box">

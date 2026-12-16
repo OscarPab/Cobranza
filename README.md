@@ -57,6 +57,8 @@ Detalles que cuidamos:
 - Recordatorios por WhatsApp (uno por uno o desde la pantalla **Recordatorios**) con contador de envíos.
 - Recibos imprimibles con folio (`CB-000123`) y exportación a **CSV** (compatible con Excel).
 - Registro de CLABE de quien cobra directamente en pey (no se guarda la CLABE completa).
+- Acceso con correo y contraseña o **Continuar con Google**.
+- **App instalable (PWA)** para teléfono y tableta: ícono, pantalla completa, barra inferior, animaciones y pantalla sin conexión.
 - Cuenta de demostración con datos de ejemplo.
 
 ## Pruébalo en 2 minutos
@@ -89,6 +91,7 @@ Requisitos en un hosting compartido: PHP 8.1+ con `pdo_mysql` y `curl`, y MySQL 
 | `pey.webhook_secret` | Secreto `whsec_` del webhook (firma Standard Webhooks) |
 | `codi_test_amount` | Hackatón: monto real que se cobra por CoDi (p. ej. `0.01`). Quítalo en producción |
 | `codi_qr_ttl` | Vigencia de cada QR en segundos (mínimo 360) |
+| `google_client_id` | ID de cliente OAuth de Google para «Continuar con Google» (agrega tu dominio https como *origen de JavaScript autorizado*) |
 | `demo_accounts` | `true` crea la cuenta demo; `false` en producción |
 
 **Webhook en pey:** apunta `https://TU-DOMINIO/api/webhook.php` al evento `codi.qr.payment_received`. Sin webhook la app igual detecta el pago porque la página de pago consulta a pey cada 4 segundos.

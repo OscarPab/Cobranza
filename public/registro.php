@@ -41,6 +41,7 @@ page_head('Crear cuenta');
     <label class="f"><span>Contraseña <small class="muted">(mínimo 8 caracteres)</small></span><input class="in" type="password" name="password" required minlength="8" autocomplete="new-password"></label>
     <button class="btn" style="width:100%">Crear cuenta</button>
   </form>
+  <?php google_button('signup_with'); ?>
   <p class="center muted">¿Ya tienes cuenta? <a href="<?= e(base_url('login.php')) ?>">Entra</a></p>
 </div>
 <?php page_foot();

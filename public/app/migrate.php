@@ -9,6 +9,10 @@ foreach (array_filter(array_map('trim', explode(';', $sql))) as $stmt) {
     if (preg_match('/^(--[^\n]*\n?)*$/', $stmt)) { continue; }
     db()->exec($stmt);
 }
+// Bases creadas antes del acceso con Google: agrega la columna si falta.
+if (!(int)q("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'google_sub'")->fetchColumn()) {
+    db()->exec('ALTER TABLE users ADD COLUMN google_sub VARCHAR(40) NULL UNIQUE AFTER bank_holder');
+}
 echo "Tablas listas.\n";
 
 if (cfg('demo_accounts')) {

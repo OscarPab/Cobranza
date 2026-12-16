@@ -35,10 +35,10 @@ page_head('Resumen', 'panel', $u);
   <div class="tabs"><a class="tab" href="?m=<?= e($prev) ?>">‹</a><span class="tab on"><?= e(mes_nombre($ym)) ?></span><?php if ($next <= date('Y-m', strtotime('+1 month'))): ?><a class="tab" href="?m=<?= e($next) ?>">›</a><?php endif; ?></div>
 </div>
 <section class="grid kpis">
-  <div class="card kpi"><small>Por cobrar este mes</small><b><?= e(money($s['expected'])) ?></b><span class="tiny muted"><?= (int)$s['n'] ?> cobros</span></div>
-  <div class="card kpi ok"><small>Ya cobrado</small><b><?= e(money($s['collected'])) ?></b><span class="tiny muted"><?= (int)$s['n_paid'] ?> pagados</span></div>
-  <div class="card kpi"><small>Pendiente</small><b><?= e(money($s['pending'])) ?></b><span class="tiny muted"><?= (int)$s['n_pending'] ?> por vencer</span></div>
-  <div class="card kpi bad"><small>Vencido (total acumulado)</small><b><?= e(money($od['total'])) ?></b><span class="tiny muted"><?= (int)$od['n'] ?> atrasados</span></div>
+  <div class="card tilt reveal kpi"><small>Por cobrar este mes</small><b><?= e(money($s['expected'])) ?></b><span class="tiny muted"><?= (int)$s['n'] ?> cobros</span></div>
+  <div class="card tilt reveal kpi ok"><small>Ya cobrado</small><b><?= e(money($s['collected'])) ?></b><span class="tiny muted"><?= (int)$s['n_paid'] ?> pagados</span></div>
+  <div class="card tilt reveal kpi"><small>Pendiente</small><b><?= e(money($s['pending'])) ?></b><span class="tiny muted"><?= (int)$s['n_pending'] ?> por vencer</span></div>
+  <div class="card tilt reveal kpi bad"><small>Vencido (total acumulado)</small><b><?= e(money($od['total'])) ?></b><span class="tiny muted"><?= (int)$od['n'] ?> atrasados</span></div>
 </section>
 <div class="card" style="margin-top:14px">
   <b>Cobranza del mes: <?= (int)$s['pct'] ?>%</b>
@@ -61,7 +61,7 @@ page_head('Resumen', 'panel', $u);
     $url = base_url('p.php?t=' . $r['token']);
     $wa = wa_link((string)$r['whatsapp'], reminder_text($r, $u['business_name']));
 ?>
-  <article class="row <?= $vs === 'vencido' ? 'late' : '' ?>" data-s="<?= e($vs) ?>">
+  <article class="row reveal <?= $vs === 'vencido' ? 'late' : '' ?>" data-s="<?= e($vs) ?>">
     <div class="who"><b><?= e($r['payer_name']) ?></b><small><?= e($r['concept']) ?> · vence <?= e(fecha_corta($r['due_date'])) ?></small></div>
     <div class="amt"><?= e(money($r['amount'])) ?><br><?= status_chip($vs) ?></div>
     <div class="acts">

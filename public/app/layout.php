@@ -47,7 +47,7 @@ function page_foot(): void
     ?></main>
 <footer class="foot">
   <p><b><?= e(app_name()) ?></b> · Cobra con CoDi y <a href="https://pey.mx" target="_blank" rel="noopener">pey</a>.</p>
-  <p>Con apoyo técnico de <a href="https://liminalcoded.com" target="_blank" rel="noopener">liminalcoded.com</a> · Hackatón México 2026</p>
+  <p>Alojado en <a href="https://liminalcoded.com" target="_blank" rel="noopener">liminalcoded.com</a>, mi host de código · Hackatón México 2026</p>
 </footer>
 <?php if (current_user()): ?>
 <nav class="tabbar" aria-label="Menú"><?php foreach (nav_items() as $k => [$href, $ico, $lbl]): ?><a href="<?= e(base_url($href)) ?>" class="<?= ($GLOBALS['NAV_ACTIVE'] ?? '') === $k ? 'on' : '' ?>"><span class="i"><?= $ico ?></span><?= e($lbl) ?></a><?php endforeach; ?></nav>

@@ -74,7 +74,7 @@ page_head('Cobra la renta, la colegiatura y las mensualidades con CoDi', '', nul
 <h2 style="margin-top:30px" class="reveal">Hecho en el Hackatón México 2026</h2>
 <div class="card glow reveal">
   <p>Cobranza se construyó durante el <b>Hackatón México 2026</b> usando la API de <a href="https://pey.mx" target="_blank" rel="noopener"><b>pey</b></a> para generar y confirmar pagos <b>CoDi</b>, la plataforma de cobro digital que opera sobre la infraestructura de pagos de <b>Banco de México</b>. Las pruebas usan las llaves de prueba que entrega el hackatón, por eso cada cobro CoDi se hace por <b>$0.01</b> mientras el importe real queda registrado en el cobro.</p>
-  <p class="muted tiny">Equipo «5 chiles» · Con apoyo técnico de <a href="https://liminalcoded.com" target="_blank" rel="noopener">liminalcoded.com</a> · Código abierto en <a href="https://github.com/OscarPab/Cobranza" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p class="muted tiny">Hecho por Oscar Pablo Morales Zuñiga · Alojado en <a href="https://liminalcoded.com" target="_blank" rel="noopener">liminalcoded.com</a>, mi host de código · Código abierto en <a href="https://github.com/OscarPab/Cobranza" target="_blank" rel="noopener">GitHub</a>.</p>
 </div>
 <?php if (cfg('codi_test_amount')): ?>
 <p class="notice center" style="margin-top:14px">🧪 Demo del hackatón: cada pago CoDi se cobra por <?= e(money(cfg('codi_test_amount'))) ?> para pruebas.</p>

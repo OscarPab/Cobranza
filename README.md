@@ -21,7 +21,7 @@ Sin terminal, sin comisión por CoDi y **sin que el dinero pase por nosotros**: 
 
 ## Contexto del hackatón
 
-Proyecto del **Hackatón México 2026** (equipo «5 chiles»). Usa la **API de pey** para generar y confirmar pagos **CoDi**, que opera sobre la infraestructura de pagos de **Banco de México**. Se desarrolló con las llaves de prueba que entrega el hackatón; por eso los pagos CoDi son de **$0.01** (`codi_test_amount`) y la misma llave de prueba se comparte con otros proyectos del equipo, cada uno con su propio webhook cuando pey lo permita.
+Proyecto del **Hackatón México 2026** (autor: Oscar Pablo Morales Zuñiga). Usa la **API de pey** para generar y confirmar pagos **CoDi**, que opera sobre la infraestructura de pagos de **Banco de México**. Se desarrolló con las llaves de prueba que entrega el hackatón; por eso los pagos CoDi son de **$0.01** (`codi_test_amount`) y la misma llave de prueba se comparte con otros proyectos del autor, cada uno con su propio webhook cuando pey lo permita.
 
 ## Cómo la usa la gente
 
@@ -136,7 +136,7 @@ Contraseñas con `password_hash`, sesiones `HttpOnly`/`SameSite`, CSRF en toda a
 ## Créditos
 
 - Hackatón México 2026 · API de pago: [pey](https://pey.mx) · CoDi (Banxico).
-- **Con apoyo técnico de [liminalcoded.com](https://liminalcoded.com).**
+- **Autor:** Oscar Pablo Morales Zuñiga. [liminalcoded.com](https://liminalcoded.com) es mi host de código, donde está alojado este proyecto.
 - QR en el navegador: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
 
 Licencia MIT.
